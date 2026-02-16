@@ -1,0 +1,15 @@
+---
+# Playbook to create a file on all application servers
+
+- name: Create application data file on all app servers
+  hosts: app_servers
+  become: yes  # needed to create file inside /opt
+
+  tasks:
+    - name: Create /opt/appdata.txt file
+      file:
+        path: /opt/appdata.txt
+        state: touch  # create file if not present
+        owner: "{{ ansible_user }}"  # set owner based on inventory user
+        group: "{{ ansible_user }}"
+        mode: "0777"  # give full permissions

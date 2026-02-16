@@ -1,0 +1,12 @@
+---
+# Playbook to create a file on App Server 3
+
+- name: Create file on App Server 3
+  hosts: stapp03
+  become: yes  # needed in case elevated permission is required
+
+  tasks:
+    - name: Create empty file
+      file:
+        path: /tmp/file.txt
+        state: touch  # create file if it does not exist

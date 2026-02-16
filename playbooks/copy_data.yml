@@ -1,0 +1,19 @@
+---
+# Playbook to copy application data to all app servers
+
+- name: Copy application data to all app servers
+  hosts: app_servers
+  become: yes  # required to write inside /opt
+
+  tasks:
+    - name: Create destination directory
+      file:
+        path: /opt/devops
+        state: directory
+        mode: "0755"  # standard directory permission
+
+    - name: Copy index.html file
+      copy:
+        src: /usr/src/devops/index.html
+        dest: /opt/devops/index.html
+        mode: "0644"  # standard file permission
